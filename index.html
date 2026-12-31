@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELVIONTECH — Rental Motor & Mobil Premium Bandung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            void: '#09090B',
+            surface: '#121216',
+            elevated: '#1A1A20',
+            bone: '#F5F4F0',
+            amber: '#F59E0B',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090B;
+      color: #F5F4F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .hairline {
+      border-color: rgba(245, 244, 240, 0.11);
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+    .bg-grid {
+      background-image: linear-gradient(to right, rgba(245,244,240,0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(245,244,240,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber selection:text-void">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 right-0 z-50 border-b hairline bg-void/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#beranda" class="font-display font-bold text-base sm:text-xl tracking-tight flex items-center gap-2 shrink-0">
+        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 bg-amber inline-block"></span>
+        <span>ELVION<span class="text-amber">TECH</span></span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-bone/70">
+        <a href="#tentang" class="hover:text-amber transition">Tentang</a>
+        <a href="#armada" class="hover:text-amber transition">Armada</a>
+        <a href="#paket" class="hover:text-amber transition">Paket</a>
+        <a href="#rekomendasi" class="hover:text-amber transition">Kuis Unit</a>
+        <a href="#lokasi" class="hover:text-amber transition">Lokasi</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button onclick="openWaDirect('Halo ElvionTech, saya ingin tanya ketersediaan unit hari ini.')" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 border hairline text-[11px] font-semibold uppercase tracking-wider text-bone hover:border-amber hover:text-amber transition">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Admin Online
+        </button>
+        <a href="#armada" class="px-3 sm:px-4 py-2 bg-amber text-void text-[11px] sm:text-xs font-bold uppercase tracking-wider hover:bg-bone transition">
+          Pesan
+        </a>
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" aria-label="Menu" class="lg:hidden p-2 border hairline text-bone hover:border-amber transition">
+          <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t hairline bg-void/95 backdrop-blur-lg px-4 py-4">
+      <nav class="flex flex-col gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-bone/80">
+        <a href="#tentang" onclick="toggleMobileMenu()" class="py-1.5 border-b hairline hover:text-amber">Tentang</a>
+        <a href="#armada" onclick="toggleMobileMenu()" class="py-1.5 border-b hairline hover:text-amber">Armada</a>
+        <a href="#paket" onclick="toggleMobileMenu()" class="py-1.5 border-b hairline hover:text-amber">Paket Bundling</a>
+        <a href="#rekomendasi" onclick="toggleMobileMenu()" class="py-1.5 border-b hairline hover:text-amber">Kuis Rekomendasi</a>
+        <a href="#lokasi" onclick="toggleMobileMenu()" class="py-1.5 border-b hairline hover:text-amber">Lokasi & Maps</a>
+        <a href="#faq" onclick="toggleMobileMenu()" class="py-1.5 hover:text-amber">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="relative pt-24 pb-12 sm:pt-32 sm:pb-20 border-b hairline overflow-hidden bg-grid">
+    <div class="absolute -top-32 right-0 w-[340px] sm:w-[420px] h-[340px] sm:h-[420px] bg-amber/10 rounded-full blur-[110px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- Left Content -->
+      <div class="lg:col-span-6 relative z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 border hairline bg-surface/80 text-[10px] sm:text-[11px] font-display uppercase tracking-[0.18em] text-amber mb-5">
+          <span class="w-1.5 h-1.5 bg-amber rounded-full"></span>
+          Bandung • Lepas Kunci & Driver
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] tracking-tight">
+          Bebas Melaju,<br />
+          <span class="text-bone/50">Tanpa Ribet</span><br />
+          Urusan Unit.
+        </h1>
+
+        <p class="mt-4 sm:mt-6 text-bone/70 text-sm sm:text-base max-w-lg leading-relaxed">
+          Solusi sewa motor & mobil harian untuk wisata, bisnis, dan mobilitas kota. Unit selalu wangi, servis rutin bengkel resmi, dan siap diantar langsung ke lokasi Anda.
+        </p>
+
+        <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3">
+          <a href="#armada" class="text-center px-6 py-3.5 bg-amber text-void font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-bone transition">
+            Jelajahi Armada
+          </a>
+          <button onclick="openWaDirect('Halo ElvionTech, saya ingin konsultasi rekomendasi unit yang cocok untuk perjalanan saya.')" class="px-6 py-3.5 border hairline bg-surface/50 text-bone font-semibold text-xs sm:text-sm uppercase tracking-wider hover:border-amber hover:text-amber transition">
+            Konsultasi via WA
+          </button>
+        </div>
+
+        <div class="mt-8 pt-6 border-t hairline grid grid-cols-3 gap-3 sm:gap-4">
+          <div>
+            <p class="font-display text-xl sm:text-3xl font-bold text-bone">45+</p>
+            <p class="text-[10px] sm:text-[11px] uppercase tracking-wider text-bone/50 mt-0.5">Unit Ready</p>
+          </div>
+          <div>
+            <p class="font-display text-xl sm:text-3xl font-bold text-amber">4.9/5</p>
+            <p class="text-[10px] sm:text-[11px] uppercase tracking-wider text-bone/50 mt-0.5">Rating</p>
+          </div>
+          <div>
+            <p class="font-display text-xl sm:text-3xl font-bold text-bone">24 Jam</p>
+            <p class="text-[10px] sm:text-[11px] uppercase tracking-wider text-bone/50 mt-0.5">Support</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Showcase Visual -->
+      <div class="lg:col-span-6 relative">
+        <div class="relative aspect-[4/3] sm:aspect-[16/11] border hairline overflow-hidden bg-surface">
+          <img
+            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85"
+            alt="Armada ElvionTech"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-void/90 via-void/20 to-transparent"></div>
+
+          <div class="absolute bottom-3 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-auto bg-void/90 backdrop-blur-md border hairline p-3.5 sm:p-4 sm:min-w-[260px]">
+            <p class="font-display text-[10px] uppercase tracking-[0.2em] text-amber">Antar-Jemput Gratis</p>
+            <p class="font-display font-bold text-sm sm:text-lg mt-0.5">Stasiun Bandung & Bandara</p>
+            <p class="text-[11px] sm:text-xs text-bone/60 mt-1">Syarat sewa minimal 2 hari untuk pengantaran gratis.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Filter Bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 mt-8 sm:mt-12">
+      <div class="bg-surface border hairline p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.18em] text-bone/50 mb-1.5">Jenis Kendaraan</label>
+          <select id="quick-type" class="w-full px-3.5 py-2.5 bg-void border hairline text-sm text-bone focus:outline-none focus:border-amber">
+            <option value="all">Semua (Mobil & Motor)</option>
+            <option value="mobil">Mobil</option>
+            <option value="motor">Motor</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.18em] text-bone/50 mb-1.5">Cari Unit</label>
+          <input id="quick-search" type="text" placeholder="Contoh: NMAX, Brio..." class="w-full px-3.5 py-2.5 bg-void border hairline text-sm text-bone focus:outline-none focus:border-amber" />
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.18em] text-bone/50 mb-1.5">Rencana Durasi</label>
+          <select id="quick-duration" class="w-full px-3.5 py-2.5 bg-void border hairline text-sm text-bone focus:outline-none focus:border-amber">
+            <option value="1">1 Hari (24 Jam)</option>
+            <option value="2">2 Hari</option>
+            <option value="3">3 Hari (Paket Weekend)</option>
+            <option value="7">7 Hari (Hemat Mingguan)</option>
+          </select>
+        </div>
+        <button onclick="applyQuickFilter()" class="w-full py-2.5 bg-bone text-void font-bold text-xs uppercase tracking-wider hover:bg-amber transition">
+          Cek Ketersediaan
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Running Marquee -->
+  <div class="border-b hairline bg-surface/60 py-3 overflow-hidden">
+    <div class="animate-marquee font-display text-[11px] sm:text-xs uppercase tracking-[0.22em] text-bone/70 flex items-center gap-8 sm:gap-10">
+      <span>• Lepas Kunci Mudah</span>
+      <span class="text-amber">• Unit Bersih & Wangi</span>
+      <span>• Antar-Jemput 24 Jam</span>
+      <span class="text-amber">• 2 Helm SNI & Jas Hujan</span>
+      <span>• Diskon Sewa Mingguan</span>
+      <span class="text-amber">• STNK Aktif & Aman</span>
+      <span>• Lepas Kunci Mudah</span>
+      <span class="text-amber">• Unit Bersih & Wangi</span>
+      <span>• Antar-Jemput 24 Jam</span>
+      <span class="text-amber">• 2 Helm SNI & Jas Hujan</span>
+      <span>• Diskon Sewa Mingguan</span>
+      <span class="text-amber">• STNK Aktif & Aman</span>
+    </div>
+  </div>
+
+  <!-- Brand Introduction / Tentang ElvionTech -->
+  <section id="tentang" class="py-16 sm:py-24 border-b hairline bg-surface/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-5 relative">
+        <div class="aspect-[4/3] sm:aspect-[4/5] border hairline overflow-hidden bg-surface relative">
+          <img
+            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85"
+            alt="Tentang ElvionTech Rental"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-void/90 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 border-t hairline pt-3.5 flex items-end justify-between">
+            <div>
+              <p class="font-display text-[10px] uppercase tracking-[0.2em] text-amber">Standar ElvionTech</p>
+              <p class="font-display font-bold text-base sm:text-lg text-bone">Modern Mobility Partner</p>
+            </div>
+            <span class="font-display text-lg sm:text-2xl font-bold text-amber/80">EST. 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <p class="font-display text-xs uppercase tracking-[0.22em] text-amber mb-2.5">Mengenal ElvionTech</p>
+        <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold leading-[1.1] tracking-tight">
+          Lebih dari Sekadar Rental, Kami Menjaga Kenyamanan Perjalanan Anda.
+        </h2>
+        <p class="mt-4 sm:mt-6 text-bone/70 text-sm sm:text-base leading-relaxed">
+          <strong class="text-bone">ElvionTech</strong> hadir di Bandung dengan misi membuat proses sewa kendaraan menjadi transparan, cepat, dan terpercaya. Kami menggabungkan standar perawatan armada yang ketat dengan pemesanan serba praktis langsung lewat WhatsApp—tanpa prosedur berbelit.
+        </p>
+        <p class="mt-3 sm:mt-4 text-bone/65 text-sm sm:text-base leading-relaxed">
+          Baik untuk pelancong yang ingin menjelajahi Lembang & Ciwidey, kebutuhan perjalanan dinas kantor, maupun mobilitas harian, setiap mobil dan motor ElvionTech selalu melewati pengecekan kelayakan sebelum kunci diserahkan ke tangan Anda.
+        </p>
+
+        <div class="mt-6 sm:mt-8 grid sm:grid-cols-2 gap-3.5 sm:gap-4 pt-6 border-t hairline">
+          <div class="p-4 border hairline bg-surface">
+            <p class="font-display text-xs uppercase tracking-[0.18em] text-amber mb-1.5">01 / Inspeksi Menyeluruh</p>
+            <p class="text-xs sm:text-sm text-bone/70 leading-relaxed">Cek rem, tekanan ban, oli, dan kebersihan kabin/helm di setiap pergantian penyewa.</p>
+          </div>
+          <div class="p-4 border hairline bg-surface">
+            <p class="font-display text-xs uppercase tracking-[0.18em] text-amber mb-1.5">02 / Transparan Sejak Awal</p>
+            <p class="text-xs sm:text-sm text-bone/70 leading-relaxed">Estimasi biaya jelas di website. Tidak ada biaya tambahan tersembunyi saat pengembalian.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Katalog Armada -->
+  <section id="armada" class="py-16 sm:py-24 border-b hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-10">
+        <div>
+          <p class="font-display text-xs uppercase tracking-[0.22em] text-amber mb-1.5">Katalog Unit 2026</p>
+          <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight">Pilih Armada Terbaik</h2>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="inline-flex border hairline p-1 bg-surface w-full sm:w-auto">
+            <button data-filter="all" class="filter-btn flex-1 sm:flex-none px-4 py-2 text-xs font-bold uppercase tracking-wider bg-amber text-void transition">
+              Semua
+            </button>
+            <button data-filter="mobil" class="filter-btn flex-1 sm:flex-none px-4 py-2 text-xs font-bold uppercase tracking-wider text-bone/70 hover:text-bone transition">
+              Mobil
+            </button>
+            <button data-filter="motor" class="filter-btn flex-1 sm:flex-none px-4 py-2 text-xs font-bold uppercase tracking-wider text-bone/70 hover:text-bone transition">
+              Motor
+            </button>
+          </div>
+          <input id="catalog-search" type="text" placeholder="Cari tipe unit..." class="px-3.5 py-2.5 bg-surface border hairline text-sm text-bone focus:outline-none focus:border-amber w-full sm:w-52" />
+        </div>
+      </div>
+
+      <div id="fleet-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <!-- Rendered by JS -->
+      </div>
+      <p id="empty-state" class="hidden text-center text-sm text-bone/50 py-12 border hairline bg-surface/40 mt-6">
+        Unit yang Anda cari belum ditemukan. Coba kata kunci lain atau hubungi admin via WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <!-- Paket Bundling & Wisata -->
+  <section id="paket" class="py-16 sm:py-24 border-b hairline bg-surface/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="font-display text-xs uppercase tracking-[0.22em] text-amber mb-1.5">Lebih Hemat</p>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight">Paket Bundling & Wisata</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-bone/55 max-w-md">Cocok untuk liburan keluarga, rombongan kantor, atau keliling Bandung seharian tanpa repot mikir rute.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <!-- Paket 1 -->
+        <div class="p-6 border hairline bg-surface flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 bg-void border hairline text-[10px] font-display uppercase tracking-widest text-amber">Dalam Kota</span>
+            <h3 class="font-display text-xl font-bold mt-4">City Tour Bandung</h3>
+            <p class="text-xs text-bone/55 mt-1">Durasi 12 Jam • All-In Driver</p>
+            <p class="font-display text-2xl font-bold text-bone mt-4">Rp 550.000</p>
+            <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-bone/75 border-t hairline pt-4">
+              <li>• Mobil Avanza / sekelasnya</li>
+              <li>• Driver ramah & hafal rute kuliner</li>
+              <li>• Termasuk BBM area Kota Bandung</li>
+              <li>• Free jemput Stasiun Bandung / Hotel</li>
+            </ul>
+          </div>
+          <button onclick="orderPackage('Paket City Tour Bandung (12 Jam)', 'Rp 550.000')" class="mt-6 w-full py-3 border hairline text-xs font-bold uppercase tracking-wider text-bone hover:bg-amber hover:text-void hover:border-amber transition">
+            Pesan Paket Ini
+          </button>
+        </div>
+
+        <!-- Paket 2 (Highlight) -->
+        <div class="p-6 border-2 border-amber bg-elevated flex flex-col justify-between relative">
+          <span class="absolute -top-3 right-5 px-3 py-0.5 bg-amber text-void text-[10px] font-display font-bold uppercase tracking-wider">Paling Laris</span>
+          <div>
+            <span class="inline-block px-2.5 py-1 bg-void border hairline text-[10px] font-display uppercase tracking-widest text-amber">Wisata Alam</span>
+            <h3 class="font-display text-xl font-bold mt-4">Lembang / Ciwidey Full Day</h3>
+            <p class="text-xs text-bone/60 mt-1">Durasi 14 Jam • Mobil + Driver</p>
+            <p class="font-display text-2xl font-bold text-amber mt-4">Rp 750.000</p>
+            <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-bone/80 border-t hairline pt-4">
+              <li>• Avanza / Innova (opsional upgrade)</li>
+              <li>• Driver berpengalaman jalur tanjakan</li>
+              <li>• Termasuk BBM rute Lembang atau Ciwidey</li>
+              <li>• Gratis rekomendasi itinerary wisata</li>
+            </ul>
+          </div>
+          <button onclick="orderPackage('Paket Lembang / Ciwidey Full Day (14 Jam)', 'Rp 750.000')" class="mt-6 w-full py-3 bg-amber text-void text-xs font-bold uppercase tracking-wider hover:bg-bone transition">
+            Pesan Paket Ini
+          </button>
+        </div>
+
+        <!-- Paket 3 -->
+        <div class="p-6 border hairline bg-surface flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 bg-void border hairline text-[10px] font-display uppercase tracking-widest text-amber">Motor Matic</span>
+            <h3 class="font-display text-xl font-bold mt-4">Long Weekend Motor</h3>
+            <p class="text-xs text-bone/55 mt-1">Durasi 3 Hari (72 Jam)</p>
+            <p class="font-display text-2xl font-bold text-bone mt-4">Rp 310.000</p>
+            <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-bone/75 border-t hairline pt-4">
+              <li>• Pilihan Yamaha NMAX / Honda Vario 160</li>
+              <li>• Lebih hemat dibanding tarif harian</li>
+              <li>• 2 Helm SNI bersih + 2 Jas Hujan</li>
+              <li>• Gratis antar area pusat Kota Bandung</li>
+            </ul>
+          </div>
+          <button onclick="orderPackage('Paket Long Weekend Motor (3 Hari)', 'Rp 310.000')" class="mt-6 w-full py-3 border hairline text-xs font-bold uppercase tracking-wider text-bone hover:bg-amber hover:text-void hover:border-amber transition">
+            Pesan Paket Ini
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kuis Rekomendasi Cepat -->
+  <section id="rekomendasi" class="py-16 sm:py-24 border-b hairline">
+    <div class="max-w-4xl mx-auto px-4 sm:px-8">
+      <div class="bg-surface border hairline p-6 sm:p-10">
+        <div class="text-center max-w-xl mx-auto">
+          <p class="font-display text-xs uppercase tracking-[0.22em] text-amber mb-2">Bingung Pilih Unit?</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Cari Rekomendasi dalam 10 Detik</h2>
+          <p class="text-xs sm:text-sm text-bone/60 mt-2">Jawab 2 pertanyaan singkat di bawah, sistem kami langsung pilihkan unit paling pas.</p>
+        </div>
+
+        <div class="mt-8 grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-bone/60 mb-2">1. Berapa orang yang ikut?</label>
+            <select id="quiz-people" class="w-full px-3.5 py-3 bg-void border hairline text-sm text-bone focus:outline-none focus:border-amber">
+              <option value="solo">1 – 2 Orang (Solo / Pasangan)</option>
+              <option value="small">3 – 5 Orang (Keluarga Kecil)</option>
+              <option value="group">6 – 7 Orang (Rombongan)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-bone/60 mb-2">2. Rute & gaya perjalanan?</label>
+            <select id="quiz-route" class="w-full px-3.5 py-3 bg-void border hairline text-sm text-bone focus:outline-none focus:border-amber">
+              <option value="city">Keliling dalam kota / santai</option>
+              <option value="hill">Tanjakan (Lembang / Ciwidey)</option>
+              <option value="budget">Cari yang paling hemat BBM</option>
+            </select>
+          </div>
+        </div>
+
+        <button onclick="runQuiz()" class="mt-5 w-full py-3.5 bg-amber text-void font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-bone transition">
+          Lihat Rekomendasi Unit
+        </button>
+
+        <!-- Quiz Result -->
+        <div id="quiz-result" class="hidden mt-6 p-5 border border-amber/60 bg-void flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="font-display text-[10px] uppercase tracking-[0.2em] text-amber">Rekomendasi Terbaik</p>
+            <h3 id="quiz-unit-name" class="font-display text-xl font-bold mt-0.5">-</h3>
+            <p id="quiz-unit-reason" class="text-xs sm:text-sm text-bone/70 mt-1">-</p>
+          </div>
+          <button id="quiz-wa-btn" class="px-5 py-3 bg-bone text-void text-xs font-bold uppercase tracking-wider hover:bg-amber transition shrink-0">
+            Pesan Unit Ini
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alur Sewa 3 Langkah -->
+  <section id="cara-sewa" class="py-16 sm:py-24 border-b hairline bg-surface/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="max-w-2xl mb-10">
+        <p class="font-display text-xs uppercase tracking-[0.22em] text-amber mb-1.5">Tanpa Ribet</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight">3 Langkah Mudah Mulai Jalan</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5 sm:gap-6">
+        <div class="p-6 sm:p-7 border hairline bg-surface hover:border-amber/60 transition">
+          <span class="font-display text-3xl sm:text-4xl font-bold text-amber/35">01</span>
+          <h3 class="font-display text-lg sm:text-xl font-bold mt-3">Pilih Unit & Tanggal</h3>
+          <p class="text-xs sm:text-sm text-bone/65 leading-relaxed mt-2">
+            Tentukan mobil atau motor dari katalog, atur durasi sewa, dan lihat estimasi harga otomatis di form cepat.
+          </p>
+        </div>
+        <div class="p-6 sm:p-7 border hairline bg-surface hover:border-amber/60 transition">
+          <span class="font-display text-3xl sm:text-4xl font-bold text-amber/35">02</span>
+          <h3 class="font-display text-lg sm:text-xl font-bold mt-3">Konfirmasi via WhatsApp</h3>
+          <p class="text-xs sm:text-sm text-bone/65 leading-relaxed mt-2">
+            Kirim format pesanan langsung ke admin. Kirim foto KTP & SIM aktif untuk verifikasi cepat kurang dari 10 menit.
+          </p>
+        </div>
+        <div class="p-6 sm:p-7 border hairline bg-surface hover:border-amber/60 transition">
+          <span class="font-display text-3xl sm:text-4xl font-bold text-amber/35">03</span>
+          <h3 class="font-display text-lg sm:text-xl font-bold mt-3">Serah Terima & Gaspol</h3>
+          <p class="text-xs sm:text-sm text-bone/65 leading-relaxed mt-2">
+            Ambil di garasi atau kami antar ke hotel/stasiun. Unit bersih siap menemani perjalanan Anda.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimoni -->
+  <section id="testimoni" class="py-16 sm:py-24 border-b hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
+        <div>
+          <p class="font-display text-xs uppercase tracking-[0.22em] text-amber mb-1.5">Kata Mereka</p>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight">Dipercaya Ratusan Penyewa</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-bone/55">Rating 4.9 / 5.0 dari pelanggan Bandung & luar kota</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5 sm:gap-6">
+        <div class="p-6 border hairline bg-surface flex flex-col justify-between">
+          <div>
+            <p class="text-amber text-sm tracking-widest mb-3">★★★★★</p>
+            <p class="text-sm text-bone/80 leading-relaxed">
+              "NMAX-nya masih mulus banget, tarikan enteng dipakai naik ke Lembang. Helm bersih dan wangi, admin ElvionTech fast response."
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t hairline flex items-center justify-between">
+            <span class="font-display font-bold text-sm">Raka Pratama</span>
+            <span class="text-[11px] uppercase tracking-wider text-bone/45">Sewa Motor</span>
+          </div>
+        </div>
+
+        <div class="p-6 border hairline bg-surface flex flex-col justify-between">
+          <div>
+            <p class="text-amber text-sm tracking-widest mb-3">★★★★★</p>
+            <p class="text-sm text-bone/80 leading-relaxed">
+              "Langganan sewa Innova tiap ada klien luar kota. Mobil selalu tepat waktu diantar ke Stasiun Bandung, kondisi top."
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t hairline flex items-center justify-between">
+            <span class="font-display font-bold text-sm">Nadia Kusuma</span>
+            <span class="text-[11px] uppercase tracking-wider text-bone/45">Sewa Mobil + Driver</span>
+          </div>
+        </div>
+
+        <div class="p-6 border hairline bg-surface flex flex-col justify-between">
+          <div>
+            <p class="text-amber text-sm tracking-widest mb-3">★★★★★</p>
+            <p class="text-sm text-bone/80 leading-relaxed">
+              "Proses lepas kunci Brio nggak ribet sama sekali. Harga sesuai yang tertera di web, nggak ada biaya tambahan aneh-aneh."
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t hairline flex items-center justify-between">
+            <span class="font-display font-bold text-sm">Dimas Aditya</span>
+            <span class="text-[11px] uppercase tracking-wider text-bone/45">Lepas Kunci</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section id="faq" class="py-16 sm:py-24 border-b hairline bg-surface/20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-8">
+      <div class="text-center mb-10">
+        <p class="font-display text-xs uppercase tracking-[0.22em] text-amber mb-1.5">Pertanyaan Umum</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight">Yang Sering Ditanyakan</h2>
+      </div>
+
+      <div class="space-y-3" id="faq-list">
+        <div class="border hairline bg-surface">
+          <button onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base">
+            <span>Apa saja syarat untuk sewa motor dan mobil lepas kunci?</span>
+            <span class="text-amber text-xl leading-none shrink-0">+</span>
+          </button>
+          <div class="faq-content hidden px-5 sm:px-6 pb-5 text-xs sm:text-sm text-bone/70 leading-relaxed border-t hairline pt-4">
+            Cukup E-KTP asli dan SIM C (untuk motor) atau SIM A (untuk mobil). Untuk mobil lepas kunci, admin akan melakukan verifikasi ringan akun sosial media/identitas kerja sebelum unit diserahkan.
+          </div>
+        </div>
+
+        <div class="border hairline bg-surface">
+          <button onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base">
+            <span>Apakah bisa antar-jemput ke hotel atau Stasiun Bandung?</span>
+            <span class="text-amber text-xl leading-none shrink-0">+</span>
+          </button>
+          <div class="faq-content hidden px-5 sm:px-6 pb-5 text-xs sm:text-sm text-bone/70 leading-relaxed border-t hairline pt-4">
+            Bisa. Kami melayani antar-jemput area Kota Bandung. Gratis ongkir untuk penyewaan minimal 2 hari ke area Stasiun Bandung dan sekitar pusat kota.
+          </div>
+        </div>
+
+        <div class="border hairline bg-surface">
+          <button onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base">
+            <span>Bagaimana sistem perhitungan durasi sewa dan overtime?</span>
+            <span class="text-amber text-xl leading-none shrink-0">+</span>
+          </button>
+          <div class="faq-content hidden px-5 sm:px-6 pb-5 text-xs sm:text-sm text-bone/70 leading-relaxed border-t hairline pt-4">
+            Hitungan 1 hari adalah 24 jam penuh sejak serah terima. Jika terjadi keterlambatan, tersedia toleransi 1 jam pertama, selanjutnya dikenakan biaya overtime ringan per jam atau perpanjangan harian sesuai kesepakatan di WhatsApp.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lokasi & Google Maps Embed -->
+  <section id="lokasi" class="py-16 sm:py-24 border-b hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="lg:col-span-5">
+        <p class="font-display text-xs uppercase tracking-[0.22em] text-amber mb-2">Titik Garasi & Pengantaran</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight">Lokasi Jelas, Mudah Dijangkau.</h2>
+        <p class="mt-4 text-sm text-bone/70 leading-relaxed">
+          Jl. Gatot Subroto No. 128, Batununggal, Kota Bandung, Jawa Barat.<br />
+          Buka setiap hari pukul <strong class="text-bone">06.00 – 22.00 WIB</strong>.
+        </p>
+
+        <div class="mt-6 pt-6 border-t hairline">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-amber mb-3">Area Antar-Jemput Populer</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 bg-surface border hairline text-xs text-bone/80">Stasiun Bandung</span>
+            <span class="px-3 py-1.5 bg-surface border hairline text-xs text-bone/80">Stasiun Kiaracondong</span>
+            <span class="px-3 py-1.5 bg-surface border hairline text-xs text-bone/80">Bandara Husein</span>
+            <span class="px-3 py-1.5 bg-surface border hairline text-xs text-bone/80">Pasteur / Dago</span>
+            <span class="px-3 py-1.5 bg-surface border hairline text-xs text-bone/80">Braga / Asia Afrika</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="aspect-[16/10] sm:aspect-[16/9] border hairline overflow-hidden bg-surface">
+          <iframe
+            title="Lokasi ElvionTech Bandung"
+            src="https://www.google.com/maps?q=Jl.+Gatot+Subroto+No.+128+Bandung&output=embed"
+            class="w-full h-full border-0 grayscale contrast-125 opacity-90 hover:grayscale-0 hover:opacity-100 transition duration-500"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="py-14 sm:py-20 border-b hairline bg-amber text-void">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+      <div>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight">Butuh Unit untuk Akhir Pekan Ini?</h2>
+        <p class="text-void/80 text-sm sm:text-base mt-1.5">Slot unit populer seperti NMAX & Avanza cepat penuh. Amankan jadwal Anda sekarang.</p>
+      </div>
+      <button onclick="openWaDirect('Halo ElvionTech, saya ingin booking unit untuk akhir pekan ini. Mohon info unit yang tersedia.')" class="w-full md:w-auto px-7 py-4 bg-void text-bone font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-surface transition shrink-0">
+        Chat Admin Sekarang →
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 sm:py-14 bg-void pb-24 sm:pb-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row justify-between gap-8">
+      <div>
+        <div class="font-display font-bold text-xl tracking-tight flex items-center gap-2">
+          <span class="w-3 h-3 bg-amber inline-block"></span>
+          ELVION<span class="text-amber">TECH</span>
+        </div>
+        <p class="text-bone/55 text-sm mt-3 max-w-sm leading-relaxed">
+          Jl. Gatot Subroto No. 128, Batununggal, Bandung, Jawa Barat.<br />
+          Operasional setiap hari: 06.00 – 22.00 WIB.
+        </p>
+      </div>
+      <div class="text-sm text-bone/60 md:text-right">
+        <p class="font-semibold text-bone">Layanan Pemesanan & Info</p>
+        <p class="mt-1">WhatsApp: 0882-2615-2884</p>
+        <p class="mt-1">Instagram: @elviontech.id</p>
+        <p class="mt-6 text-xs text-bone/35">© 2026 ElvionTech. Demo Landing Page Rental.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WA Button -->
+  <button onclick="openWaDirect('Halo ElvionTech, saya ingin tanya sewa unit.')" aria-label="Chat WhatsApp" class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 px-4 py-3 bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider shadow-2xl hover:bg-emerald-400 transition flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+    Order WA
+  </button>
+
+  <!-- Modal Pemesanan -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-surface border hairline w-full max-w-lg p-5 sm:p-8 relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-bone/50 hover:text-amber text-2xl leading-none">&times;</button>
+      <p class="font-display text-[11px] uppercase tracking-[0.2em] text-amber">Konfirmasi Pesanan</p>
+      <h3 id="modal-vehicle-name" class="font-display text-xl sm:text-2xl font-bold mt-1 pr-6">Nama Unit</h3>
+      <p id="modal-vehicle-price" class="text-xs text-bone/60 mt-1">Rp 0 / 24 jam</p>
+
+      <form onsubmit="submitBooking(event)" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-bone/60 mb-1.5">Nama Lengkap</label>
+          <input id="cust-name" type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 bg-void border hairline text-sm text-bone focus:outline-none focus:border-amber" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-bone/60 mb-1.5">Tanggal Mulai</label>
+            <input id="start-date" type="date" required class="w-full px-3 py-2.5 bg-void border hairline text-xs sm:text-sm text-bone focus:outline-none focus:border-amber" />
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-bone/60 mb-1.5">Durasi (Hari)</label>
+            <input id="duration" type="number" min="1" value="1" oninput="updateTotal()" required class="w-full px-3.5 py-2.5 bg-void border hairline text-sm text-bone focus:outline-none focus:border-amber" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-bone/60 mb-1.5">Layanan</label>
+          <select id="service-type" onchange="updateTotal()" class="w-full px-3.5 py-2.5 bg-void border hairline text-sm text-bone focus:outline-none focus:border-amber">
+            <option value="Lepas Kunci">Lepas Kunci</option>
+            <option value="Dengan Driver">Dengan Driver (+Rp 150.000/hari khusus mobil)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="flex items-start gap-2.5 text-xs sm:text-sm text-bone/80 cursor-pointer select-none">
+            <input id="delivery-opt" type="checkbox" onchange="updateTotal()" class="accent-amber w-4 h-4 mt-0.5 shrink-0" />
+            <span>Antar ke lokasi / hotel / stasiun (+Rp 25.000)</span>
+          </label>
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-bone/60 mb-1.5">Catatan / Titik Jemput (Opsional)</label>
+          <input id="cust-note" type="text" placeholder="Contoh: Antar ke Stasiun Bandung jam 09.00" class="w-full px-3.5 py-2.5 bg-void border hairline text-sm text-bone focus:outline-none focus:border-amber" />
+        </div>
+
+        <div class="border-t hairline pt-4 flex items-center justify-between gap-3">
+          <div>
+            <span class="block text-[11px] uppercase tracking-wider text-bone/55">Estimasi Total</span>
+            <span id="discount-note" class="text-[11px] text-emerald-400 hidden">Termasuk diskon mingguan 10%</span>
+          </div>
+          <span id="total-price" class="font-display text-xl sm:text-2xl font-bold text-amber">Rp 0</span>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 bg-amber text-void font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-bone transition">
+          Kirim Pesanan via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const WA_NUMBER = '6288226152884';
+
+    const fleetData = [
+      {
+        id: 1,
+        type: 'mobil',
+        badge: 'Populer',
+        name: 'Toyota Avanza 1.5 G',
+        price: 350000,
+        transmission: 'Matic / Manual',
+        capacity: '7 Kursi',
+        fuel: 'Bensin',
+        image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 2,
+        type: 'mobil',
+        badge: 'Ready',
+        name: 'Honda Brio RS',
+        price: 275000,
+        transmission: 'Matic',
+        capacity: '5 Kursi',
+        fuel: 'Irit BBM',
+        image: 'https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 3,
+        type: 'mobil',
+        badge: 'Terbatas',
+        name: 'Toyota Innova Reborn',
+        price: 600000,
+        transmission: 'Matic',
+        capacity: '7 Kursi',
+        fuel: 'Diesel',
+        image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 4,
+        type: 'motor',
+        badge: 'Populer',
+        name: 'Yamaha NMAX 155',
+        price: 120000,
+        transmission: 'Matic',
+        capacity: '2 Orang',
+        fuel: '2 Helm SNI',
+        image: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 5,
+        type: 'motor',
+        badge: 'Ready',
+        name: 'Honda Vario 160',
+        price: 100000,
+        transmission: 'Matic',
+        capacity: '2 Orang',
+        fuel: '2 Helm SNI',
+        image: 'https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 6,
+        type: 'motor',
+        badge: 'Hemat',
+        name: 'Honda Beat Street',
+        price: 75000,
+        transmission: 'Matic',
+        capacity: '2 Orang',
+        fuel: '2 Helm SNI',
+        image: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    let activeFilter = 'all';
+    let selectedVehicle = null;
+    let defaultDuration = 1;
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    function badgeClass(badge) {
+      if (badge === 'Populer') return 'bg-amber text-void';
+      if (badge === 'Terbatas') return 'bg-rose-500 text-white';
+      return 'bg-void/85 text-emerald-400 border hairline';
+    }
+
+    function renderFleet() {
+      const grid = document.getElementById('fleet-grid');
+      const empty = document.getElementById('empty-state');
+      const keyword = (document.getElementById('catalog-search').value || '').toLowerCase().trim();
+
+      const items = fleetData.filter(item => {
+        const matchType = activeFilter === 'all' || item.type === activeFilter;
+        const matchKey = !keyword || item.name.toLowerCase().includes(keyword) || item.fuel.toLowerCase().includes(keyword);
+        return matchType && matchKey;
+      });
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = items.map(item => `
+        <article class="bg-surface border hairline flex flex-col justify-between group hover:border-amber transition">
+          <div>
+            <div class="relative aspect-[16/10] overflow-hidden bg-void">
+              <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-void/85 text-bone text-[10px] font-display uppercase tracking-widest border hairline">
+                ${item.type}
+              </span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 text-[10px] font-display font-bold uppercase tracking-wider ${badgeClass(item.badge)}">
+                ${item.badge}
+              </span>
+            </div>
+            <div class="p-4 sm:p-5">
+              <h3 class="font-display text-lg sm:text-xl font-bold tracking-tight group-hover:text-amber transition">${item.name}</h3>
+              <div class="flex flex-wrap gap-1.5 sm:gap-2 mt-3">
+                <span class="px-2.5 py-1 bg-void border hairline text-[11px] text-bone/70">${item.transmission}</span>
+                <span class="px-2.5 py-1 bg-void border hairline text-[11px] text-bone/70">${item.capacity}</span>
+                <span class="px-2.5 py-1 bg-void border hairline text-[11px] text-bone/70">${item.fuel}</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3.5 border-t hairline flex items-center justify-between gap-2">
+            <div>
+              <p class="font-display text-base sm:text-lg font-bold text-bone">${formatRupiah(item.price)}</p>
+              <p class="text-[10px] sm:text-[11px] text-bone/45 uppercase tracking-wider">per 24 jam</p>
+            </div>
+            <button onclick="openModal(${item.id})" class="px-4 py-2.5 bg-bone text-void text-xs font-bold uppercase tracking-wider hover:bg-amber transition shrink-0">
+              Pesan WA
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        syncFilterButtons();
+        renderFleet();
+      });
+    });
+
+    function syncFilterButtons() {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        if (b.dataset.filter === activeFilter) {
+          b.classList.add('bg-amber', 'text-void');
+          b.classList.remove('text-bone/70');
+        } else {
+          b.classList.remove('bg-amber', 'text-void');
+          b.classList.add('text-bone/70');
+        }
+      });
+    }
+
+    document.getElementById('catalog-search').addEventListener('input', renderFleet);
+
+    function applyQuickFilter() {
+      activeFilter = document.getElementById('quick-type').value;
+      document.getElementById('catalog-search').value = document.getElementById('quick-search').value;
+      defaultDuration = parseInt(document.getElementById('quick-duration').value) || 1;
+      syncFilterButtons();
+      renderFleet();
+      document.getElementById('armada').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function runQuiz() {
+      const people = document.getElementById('quiz-people').value;
+      const route = document.getElementById('quiz-route').value;
+
+      let recId = 4;
+      let reason = 'Nyaman untuk 1–2 orang dan bertenaga.';
+
+      if (people === 'solo') {
+        if (route === 'budget') {
+          recId = 6;
+          reason = 'Paling irit dan lincah untuk mobilitas solo atau berdua di dalam kota.';
+        } else if (route === 'hill') {
+          recId = 4;
+          reason = 'Posisi berkendara nyaman dan tarikan kuat untuk tanjakan Lembang / Ciwidey.';
+        } else {
+          recId = 5;
+          reason = 'Ringkas, stylish, dan pas untuk keliling kota Bandung.';
+        }
+      } else if (people === 'small') {
+        if (route === 'hill') {
+          recId = 1;
+          reason = 'Kabin lega dan tenaga stabil membawa hingga 5–7 orang di jalur tanjakan.';
+        } else {
+          recId = 2;
+          reason = 'Lincah di kemacetan kota Bandung, mudah parkir, dan sangat hemat BBM.';
+        }
+      } else {
+        if (route === 'hill') {
+          recId = 3;
+          reason = 'Suspensi empuk dan torsi diesel kuat untuk rombongan hingga 7 orang.';
+        } else {
+          recId = 1;
+          reason = 'Pilihan terbaik keluarga/rombongan 7 kursi dengan harga paling bersahabat.';
+        }
+      }
+
+      const unit = fleetData.find(v => v.id === recId);
+      document.getElementById('quiz-unit-name').textContent = `${unit.name} — ${formatRupiah(unit.price)}/hari`;
+      document.getElementById('quiz-unit-reason').textContent = reason;
+      document.getElementById('quiz-wa-btn').onclick = () => openModal(unit.id);
+      document.getElementById('quiz-result').classList.remove('hidden');
+    }
+
+    function orderPackage(pkgName, price) {
+      const msg = `Halo ElvionTech, saya tertarik memesan *${pkgName}* (${price}). Apakah masih tersedia?`;
+      openWaDirect(msg);
+    }
+
+    function toggleFaq(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('span:last-child');
+      const isOpen = !content.classList.contains('hidden');
+      document.querySelectorAll('.faq-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('#faq-list button span:last-child').forEach(el => el.textContent = '+');
+      if (!isOpen) {
+        content.classList.remove('hidden');
+        icon.textContent = '−';
+      }
+    }
+
+    function openModal(id) {
+      selectedVehicle = fleetData.find(v => v.id === id);
+      if (!selectedVehicle) return;
+
+      document.getElementById('modal-vehicle-name').textContent = selectedVehicle.name;
+      document.getElementById('modal-vehicle-price').textContent = `${formatRupiah(selectedVehicle.price)} / 24 jam`;
+      document.getElementById('duration').value = defaultDuration;
+      document.getElementById('delivery-opt').checked = false;
+
+      const serviceSelect = document.getElementById('service-type');
+      serviceSelect.value = 'Lepas Kunci';
+      serviceSelect.options[1].disabled = selectedVehicle.type === 'motor';
+
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('start-date').value = today;
+
+      updateTotal();
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateTotal() {
+      if (!selectedVehicle) return;
+      const days = Math.max(1, parseInt(document.getElementById('duration').value) || 1);
+      const service = document.getElementById('service-type').value;
+      const delivery = document.getElementById('delivery-opt').checked ? 25000 : 0;
+
+      let subtotal = selectedVehicle.price * days;
+      const discountNote = document.getElementById('discount-note');
+      if (days >= 7) {
+        subtotal = subtotal * 0.9;
+        discountNote.classList.remove('hidden');
+      } else {
+        discountNote.classList.add('hidden');
+      }
+
+      const driverCost = (service === 'Dengan Driver' && selectedVehicle.type === 'mobil') ? 150000 * days : 0;
+      const total = subtotal + driverCost + delivery;
+      document.getElementById('total-price').textContent = formatRupiah(total);
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      if (!selectedVehicle) return;
+
+      const name = document.getElementById('cust-name').value.trim();
+      const startDate = document.getElementById('start-date').value;
+      const days = Math.max(1, parseInt(document.getElementById('duration').value) || 1);
+      const service = document.getElementById('service-type').value;
+      const delivery = document.getElementById('delivery-opt').checked ? 'Ya (Antar ke lokasi)' : 'Ambil di garasi';
+      const note = document.getElementById('cust-note').value.trim() || '-';
+      const total = document.getElementById('total-price').textContent;
+
+      const message =
+        `Halo ElvionTech, saya ingin memesan unit:%0A` +
+        `- Unit: *${selectedVehicle.name}*%0A` +
+        `- Nama: ${name}%0A` +
+        `- Mulai Sewa: ${startDate}%0A` +
+        `- Durasi: ${days} hari%0A` +
+        `- Layanan: ${service}%0A` +
+        `- Pengantaran: ${delivery}%0A` +
+        `- Catatan: ${note}%0A` +
+        `- Estimasi Total: *${total}*%0A%0A` +
+        `Mohon info ketersediaannya ya, terima kasih.`;
+
+      window.open(`https://wa.me/${WA_NUMBER}?text=${message}`, '_blank');
+      closeModal();
+    }
+
+    function openWaDirect(text) {
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    renderFleet();
+  </script>
+</body>
+</html>
